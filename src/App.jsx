@@ -71,10 +71,6 @@ function App() {
   const isGameOver = Boolean(winner) || hasDraw;
 
   function handleSelectSquare(rowIndex, colIndex) {
-    if (isGameOver || gameBoard[rowIndex][colIndex]) {
-      return;
-    }
-
     setGameTurns((prevTurns) => {
       const currentPlayer = deriveActivePlayer(prevTurns);
       const updatedTurns = [
