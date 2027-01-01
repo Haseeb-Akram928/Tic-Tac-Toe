@@ -90,3 +90,55 @@ describe("playing a game", () => {
     expect(screen.getAllByRole("button", { name: /empty$/ })).toHaveLength(9);
   });
 });
+
+describe("editing a player name", () => {
+  async function renamePlayer(user, symbol, newName) {
+    await user.click(
+      screen.getByRole("button", { name: `Edit name of player ${symbol}` })
+    );
+    const input = screen.getByRole("textbox", {
+      name: `Name of player ${symbol}`,
+    });
+    await user.clear(input);
+    if (newName) {
+      await user.type(input, newName);
+    }
+    await user.click(
+      screen.getByRole("button", { name: `Save name of player ${symbol}` })
+    );
+  }
+
+  it("uses the new name, without surrounding spaces, in the result", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await renamePlayer(user, "X", "  Ada ");
+    await play(user, X_WINS);
+
+    expect(screen.getByText("Ada")).toBeInTheDocument();
+    expect(screen.getByText("Ada won!")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["empty", ""],
+    ["blank", "   "],
+  ])("keeps the last saved name when the new one is %s", async (_, newName) => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await renamePlayer(user, "X", "Ada");
+    await renamePlayer(user, "X", newName);
+
+    expect(screen.getByText("Ada")).toBeInTheDocument();
+  });
+
+  it("still detects a win after an empty name was saved", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await renamePlayer(user, "X", "");
+    await play(user, X_WINS);
+
+    expect(screen.getByRole("alert")).toHaveTextContent("Player 1 won!");
+  });
+});

@@ -1,19 +1,18 @@
 import { useState } from "react";
 
-export default function Player({
-  initialName,
-  symbol,
-  isActive,
-  onChangeName,
-}) {
-  const [playerName, setPlayerName] = useState(initialName);
+export default function Player({ name, symbol, isActive, onChangeName }) {
+  const [playerName, setPlayerName] = useState(name);
   const [isEditing, setIsEditing] = useState(false);
 
   function handleEditClick() {
     setIsEditing((editing) => !editing);
 
     if (isEditing) {
-      onChangeName(symbol, playerName);
+      // A blank name cannot be shown, so keep the last saved one instead.
+      const newName = playerName.trim() || name;
+
+      setPlayerName(newName);
+      onChangeName(symbol, newName);
     }
   }
 
