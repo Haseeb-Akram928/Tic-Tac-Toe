@@ -297,12 +297,17 @@ ol {
   }
 }
 
+/* "pop-in" grows past the container, which would widen the page */
+@media (max-width: 50rem) {
+  #game-container {
+    overflow: hidden;
+  }
+}
+
 /* Below this width two players no longer fit next to each other */
 @media (max-width: 42rem) {
   #game-container {
     padding: 1rem;
-    /* "pop-in" grows past the container, which would widen the page */
-    overflow: hidden;
   }
 
   #players {
@@ -315,13 +320,11 @@ ol {
     justify-content: center;
   }
 
+  /* Wrapping would give the rows no height, as the squares size themselves */
   #game-board,
   #game-board ol {
-    gap: 1rem;
-  }
-
-  #game-board ol {
     flex-wrap: nowrap;
+    gap: 1rem;
   }
 
   #game-board ol li {
