@@ -1,4 +1,4 @@
-export default function GameBoard({ onSelectSquare, board }) {
+export default function GameBoard({ onSelectSquare, board, isGameOver }) {
   return (
     <ol id="game-board">
       {board.map((row, rowIndex) => (
@@ -7,8 +7,12 @@ export default function GameBoard({ onSelectSquare, board }) {
             {row.map((playerSymbol, colIndex) => (
               <li key={colIndex}>
                 <button
+                  type="button"
+                  aria-label={`Row ${rowIndex + 1}, column ${colIndex + 1}, ${
+                    playerSymbol ?? "empty"
+                  }`}
                   onClick={() => onSelectSquare(rowIndex, colIndex)}
-                  disabled={playerSymbol !== null}
+                  disabled={isGameOver || playerSymbol !== null}
                 >
                   {playerSymbol}
                 </button>

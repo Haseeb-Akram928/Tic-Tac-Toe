@@ -1,19 +1,18 @@
 import { useState } from "react";
 
-export default function Player({
-  initialName,
-  symbol,
-  isActive,
-  onChangeName,
-}) {
-  const [playerName, setPlayerName] = useState(initialName);
+export default function Player({ name, symbol, isActive, onChangeName }) {
+  const [playerName, setPlayerName] = useState(name);
   const [isEditing, setIsEditing] = useState(false);
 
   function handleEditClick() {
     setIsEditing((editing) => !editing);
 
     if (isEditing) {
-      onChangeName(symbol, playerName);
+      // A blank name cannot be shown, so keep the last saved one instead.
+      const newName = playerName.trim() || name;
+
+      setPlayerName(newName);
+      onChangeName(symbol, newName);
     }
   }
 
@@ -26,18 +25,33 @@ export default function Player({
 
   if (isEditing) {
     editablePlayerName = (
-      <input type="text" required value={playerName} onChange={handleChange} />
+      <input
+        type="text"
+        aria-label={`Name of player ${symbol}`}
+        required
+        value={playerName}
+        onChange={handleChange}
+      />
     );
     // btnCaption = "Save";
   }
 
   return (
-    <li className={isActive ? "active" : undefined}>
+    <li
+      className={isActive ? "active" : undefined}
+      aria-current={isActive ? "true" : undefined}
+    >
       <span className="player">
         {editablePlayerName}
         <span className="player-symbol">{symbol}</span>
       </span>
-      <button onClick={handleEditClick}>{isEditing ? "Save" : "Edit"}</button>
+      <button
+        type="button"
+        aria-label={`${isEditing ? "Save" : "Edit"} name of player ${symbol}`}
+        onClick={handleEditClick}
+      >
+        {isEditing ? "Save" : "Edit"}
+      </button>
     </li>
   );
 }

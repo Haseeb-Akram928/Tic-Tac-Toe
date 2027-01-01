@@ -23,7 +23,7 @@ body {
       rgba(241, 210, 70, 0.98),
       rgba(250, 176, 103, 0.87)
     ),
-    url('bg-pattern-dark.png');
+    url('/bg-pattern-dark.png');
   background-repeat: repeat;
   background-size: 100% 100%, 30% 30%, 100% 100%;
   min-height: 110rem;
@@ -101,6 +101,8 @@ h1 {
 }
 
 .player {
+  display: flex;
+  align-items: center;
   border: 2px solid transparent;
   padding: 0.5rem;
   border-radius: 4px;
@@ -116,6 +118,8 @@ h1 {
   margin: 0;
   padding: 0.5rem;
   border-radius: 4px;
+  overflow: hidden;
+  white-space: nowrap;
   text-overflow: ellipsis;
   text-align: center;
 }
@@ -142,21 +146,6 @@ ol {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-#pre-game {
-  text-align: center;
-}
-
-#pre-game button {
-  cursor: pointer;
-  background: none;
-  color: #f8c031;
-  border: none;
-  font-family: 'Caprasimo', cursive;
-  font-size: 4rem;
-  text-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
-  animation: pulse-text-size 2s infinite ease-out;
 }
 
 #game-board {
@@ -213,6 +202,7 @@ ol {
 }
 
 #game-over p {
+  overflow-wrap: anywhere;
   font-size: 2rem;
   text-align: center;
   color: #e1dec7;
@@ -254,37 +244,6 @@ ol {
   margin: 0.75rem;
 }
 
-#log li.highlighted {
-  background-color: #3f3b00;
-  color: white;
-}
-
-#game-hints {
-  text-align: center;
-  color: #46432f;
-}
-
-#game-hints h2 {
-  font-family: 'Caprasimo', cursive;
-  font-size: 2rem;
-  margin: 0;
-}
-
-#game-hints ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-#game-hints button {
-  cursor: pointer;
-  border: none;
-  background: transparent;
-  color: #23221f;
-  font: inherit;
-  margin-top: 1.5rem;
-}
-
 @keyframes slide-in-from-left {
   0% {
     opacity: 0;
@@ -305,18 +264,6 @@ ol {
   }
   100% {
     color: #e1dec7;
-  }
-}
-
-@keyframes pulse-text-size {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-  100% {
-    transform: scale(1);
   }
 }
 
@@ -347,5 +294,54 @@ ol {
   }
   100% {
     transform: scale(1);
+  }
+}
+
+/* "pop-in" grows past the container, which would widen the page */
+@media (max-width: 50rem) {
+  #game-container {
+    overflow: hidden;
+  }
+}
+
+/* Below this width two players no longer fit next to each other */
+@media (max-width: 42rem) {
+  #game-container {
+    padding: 1rem;
+  }
+
+  #players {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  #players li {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Wrapping would give the rows no height, as the squares size themselves */
+  #game-board,
+  #game-board ol {
+    flex-wrap: nowrap;
+    gap: 1rem;
+  }
+
+  #game-board ol li {
+    flex: 0 1 8rem;
+    min-width: 0;
+  }
+
+  #game-board button {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    padding: 0;
+    font-size: clamp(3rem, 15vw, 5rem);
+  }
+
+  #game-over h2 {
+    font-size: 3rem;
   }
 }
