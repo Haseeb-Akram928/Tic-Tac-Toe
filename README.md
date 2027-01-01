@@ -25,13 +25,13 @@ Play against another player on the same device and enjoy the classic 3x3 grid ga
 
 ### Game Over Screen
 
-![Game over screen after a draw](src/images/winning-state.png)
+![Game over screen after Player 1 won](src/images/winning-state.png)
 
 ---
 
 ## ⚙️ Installation
 
-You need [Node.js](https://nodejs.org/) 24.15 or newer.
+You need [Node.js](https://nodejs.org/) 24 (24.15 or newer).
 
 1. Clone this repository
 
