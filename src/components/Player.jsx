@@ -26,18 +26,33 @@ export default function Player({
 
   if (isEditing) {
     editablePlayerName = (
-      <input type="text" required value={playerName} onChange={handleChange} />
+      <input
+        type="text"
+        aria-label={`Name of player ${symbol}`}
+        required
+        value={playerName}
+        onChange={handleChange}
+      />
     );
     // btnCaption = "Save";
   }
 
   return (
-    <li className={isActive ? "active" : undefined}>
+    <li
+      className={isActive ? "active" : undefined}
+      aria-current={isActive ? "true" : undefined}
+    >
       <span className="player">
         {editablePlayerName}
         <span className="player-symbol">{symbol}</span>
       </span>
-      <button onClick={handleEditClick}>{isEditing ? "Save" : "Edit"}</button>
+      <button
+        type="button"
+        aria-label={`${isEditing ? "Save" : "Edit"} name of player ${symbol}`}
+        onClick={handleEditClick}
+      >
+        {isEditing ? "Save" : "Edit"}
+      </button>
     </li>
   );
 }

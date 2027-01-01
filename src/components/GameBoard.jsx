@@ -7,6 +7,10 @@ export default function GameBoard({ onSelectSquare, board }) {
             {row.map((playerSymbol, colIndex) => (
               <li key={colIndex}>
                 <button
+                  type="button"
+                  aria-label={`Row ${rowIndex + 1}, column ${colIndex + 1}, ${
+                    playerSymbol ?? "empty"
+                  }`}
                   onClick={() => onSelectSquare(rowIndex, colIndex)}
                   disabled={playerSymbol !== null}
                 >
