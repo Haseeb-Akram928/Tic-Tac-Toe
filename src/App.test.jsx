@@ -74,6 +74,22 @@ describe("playing a game", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("It's a draw!");
   });
 
+  it("does not accept more moves once the game is won", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await play(user, X_WINS);
+    for (const emptySquare of screen.getAllByRole("button", {
+      name: /empty$/,
+    })) {
+      expect(emptySquare).toBeDisabled();
+    }
+    await play(user, [[3, 3]]);
+
+    expect(square(3, 3)).toHaveAccessibleName("Row 3, column 3, empty");
+    expect(screen.getAllByText(/selected/)).toHaveLength(X_WINS.length);
+  });
+
   it("starts again with an empty board after a rematch", async () => {
     const user = userEvent.setup();
     render(<App />);

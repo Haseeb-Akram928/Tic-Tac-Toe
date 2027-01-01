@@ -68,8 +68,13 @@ function App() {
   const gameBoard = deriveGameBoard(gameTurns);
   const winner = deriveWinner(gameBoard);
   const hasDraw = gameTurns.length === 9 && !winner;
+  const isGameOver = Boolean(winner) || hasDraw;
 
   function handleSelectSquare(rowIndex, colIndex) {
+    if (isGameOver || gameBoard[rowIndex][colIndex]) {
+      return;
+    }
+
     setGameTurns((prevTurns) => {
       const currentPlayer = deriveActivePlayer(prevTurns);
       const updatedTurns = [
@@ -111,10 +116,14 @@ function App() {
             onChangeName={handlePlayerNameChange}
           />
         </ol>
-        {(winner || hasDraw) && (
+        {isGameOver && (
           <GameOver winner={players[winner]} onRestart={handleRestart} />
         )}
-        <GameBoard onSelectSquare={handleSelectSquare} board={gameBoard} />
+        <GameBoard
+          onSelectSquare={handleSelectSquare}
+          board={gameBoard}
+          isGameOver={isGameOver}
+        />
       </div>
       <Log turns={gameTurns} />
     </main>
